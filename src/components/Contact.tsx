@@ -60,7 +60,7 @@ export default function Contact() {
           </div>
         </motion.div>
 
-        <motion.form onSubmit={handleSubmit} className="card p-8 rounded-2xl border border-slate-700/50 shine-effect flex flex-col" initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
+        <motion.form onSubmit={handleSubmit} className="card p-8 rounded-2xl border border-slate-700/50 shine-effect flex flex-col relative" initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
           <h3 className="text-xl font-bold text-slate-100 mb-6">Send a Message</h3>
           <div className="space-y-5">
             <div className="grid md:grid-cols-2 gap-5">

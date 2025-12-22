@@ -23,13 +23,6 @@ export default function Hero() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-12 w-full">
         <motion.div variants={containerVariants} initial="hidden" animate="visible">
-          <motion.div variants={itemVariants} className="mb-6">
-            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium bg-gradient-to-r from-[#7a2cff]/20 to-[#00f0d6]/20 border border-[#00f0d6]/30 text-[#00f0d6]">
-              <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-              Available for opportunities
-            </span>
-          </motion.div>
-
           <motion.h1 variants={itemVariants} className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1]">
             Hi, I'm <span className="gradient-text">GOWTHAM R</span>
           </motion.h1>
@@ -53,7 +46,7 @@ export default function Hero() {
             </a>
           </motion.div>
 
-          <motion.div variants={itemVariants} className="mt-10 flex items-center gap-4">
+          <motion.div variants={itemVariants} className="mt-6 flex items-center gap-4">
             <span className="text-sm text-slate-500">Find me on</span>
             <div className="flex gap-3">
               <a href={site.socials.github} target="_blank" rel="noopener noreferrer" className="w-11 h-11 rounded-xl bg-slate-800/50 border border-slate-700/50 flex items-center justify-center text-slate-400 hover:text-[#00f0d6] hover:border-[#00f0d6]/50 hover:shadow-neon-md transition-all hover:scale-105">
@@ -93,7 +86,11 @@ export default function Hero() {
                 <div className="text-[#00f0d6] font-medium mt-1">Full-Stack Developer</div>
               </div>
               <div className="flex items-center gap-2 text-sm text-slate-400 bg-slate-800/50 px-5 py-2.5 rounded-full border border-slate-700/30 group-hover:border-[#00f0d6]/30 transition-colors">
-                📍 Perambalur,Tamil Nadu, India
+                📍 Perambalur, Tamil Nadu, India
+              </div>
+              <div className="flex items-center gap-2 text-sm text-green-400 mt-2">
+                <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
+                Available for opportunities
               </div>
             </div>
           </div>
