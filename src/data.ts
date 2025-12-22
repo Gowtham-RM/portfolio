@@ -25,8 +25,8 @@ export const site = {
 export const projects: Project[] = [
   {
     id: 1,
-    title: 'EV Chanrging Station Locator',
-    desc: 'Developed a web-based platform that enables EV users to locate nearby charging stations, view station details (charger type, cost, availability), and get live navigation directions from their current locatio.',
+    title: 'EV Charging Station Locator',
+    desc: 'Developed a web-based platform that enables EV users to locate nearby charging stations, view station details (charger type, cost, availability), and get live navigation directions from their current location.',
     tags: ['HTML', 'CSS', 'PHP', 'Node', 'PostgreSQL'],
     live: 'https://evlocator-1.onrender.com',
     repo: 'https://github.com/Gowtham-RM/EVLocator',

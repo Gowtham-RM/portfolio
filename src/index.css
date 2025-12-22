@@ -129,6 +129,7 @@ body {
     background: linear-gradient(135deg, rgba(0, 240, 214, 0.05) 0%, rgba(122, 44, 255, 0.05) 100%);
     opacity: 0;
     transition: opacity 0.4s ease;
+    pointer-events: none;
 }
 
 .card:hover::before {
