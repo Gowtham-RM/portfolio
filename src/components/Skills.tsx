@@ -50,13 +50,17 @@ export default function Skills() {
     : skillCategories
 
   return (
-    <section id="skills">
+    <section id="skills" className="relative">
+      {/* Background decorative elements */}
+      <div className="absolute top-1/3 -right-32 w-72 h-72 bg-gradient-to-br from-[#7a2cff]/10 to-transparent rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-1/3 -left-32 w-64 h-64 bg-gradient-to-br from-[#00f0d6]/10 to-transparent rounded-full blur-3xl pointer-events-none" />
+
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
-        className="text-center mb-12"
+        className="text-center mb-12 relative z-10"
       >
         <h2 className="text-3xl md:text-4xl font-bold mb-4">
           Skills & <span className="gradient-text">Technologies</span>
@@ -99,7 +103,7 @@ export default function Skills() {
 
       {/* Skills Grid */}
       <motion.div
-        className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
+        className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 relative z-10"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -115,13 +119,13 @@ export default function Skills() {
             >
               {/* Card */}
               <div
-                className="card p-6 rounded-2xl relative overflow-hidden h-full transition-all duration-300 hover:translate-y-[-4px]"
+                className="card p-6 rounded-2xl relative overflow-hidden h-full transition-all duration-300 hover:translate-y-[-4px] shine-effect"
                 style={{
                   borderColor: `${colors.border}20`,
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.borderColor = `${colors.border}50`
-                  e.currentTarget.style.boxShadow = `0 0 30px ${colors.from}15`
+                  e.currentTarget.style.boxShadow = `0 0 30px ${colors.from}25`
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.borderColor = `${colors.border}20`
@@ -137,10 +141,11 @@ export default function Skills() {
                 {/* Category header */}
                 <div className="flex items-center gap-4 mb-5">
                   <div
-                    className="w-14 h-14 rounded-xl flex items-center justify-center text-2xl transition-transform duration-300 group-hover:scale-110"
+                    className="w-14 h-14 rounded-xl flex items-center justify-center text-2xl transition-transform duration-300 group-hover:scale-110 animate-float icon-hover"
                     style={{
                       background: `linear-gradient(135deg, ${colors.from}20, ${colors.to}20)`,
-                      border: `1px solid ${colors.border}40`
+                      border: `1px solid ${colors.border}40`,
+                      animationDelay: `${Math.random() * 2}s`
                     }}
                   >
                     {category.icon}
@@ -165,6 +170,7 @@ export default function Skills() {
                       whileHover={{
                         scale: 1.08,
                         y: -3,
+                        boxShadow: `0 0 15px ${colors.from}40`
                       }}
                       className="px-3 py-1.5 text-sm rounded-lg cursor-default transition-all duration-200 text-slate-200 hover:text-white"
                       style={{

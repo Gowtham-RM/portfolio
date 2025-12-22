@@ -340,3 +340,243 @@ textarea:focus {
 .shadow-neon-intense {
     box-shadow: 0 0 30px rgba(0, 240, 214, 0.4), 0 0 60px rgba(122, 44, 255, 0.2);
 }
+
+/* Text Glow Effect */
+.text-glow {
+    text-shadow: 0 0 10px rgba(0, 240, 214, 0.5), 0 0 20px rgba(0, 240, 214, 0.3);
+}
+
+.text-glow-purple {
+    text-shadow: 0 0 10px rgba(122, 44, 255, 0.5), 0 0 20px rgba(122, 44, 255, 0.3);
+}
+
+/* Floating Animation */
+.animate-float {
+    animation: gentle-float 3s ease-in-out infinite;
+}
+
+@keyframes gentle-float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Bounce Animation */
+.animate-bounce-subtle {
+    animation: bounce-subtle 2s ease-in-out infinite;
+}
+
+@keyframes bounce-subtle {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+/* Shine Sweep Effect */
+.shine-effect {
+    position: relative;
+    overflow: hidden;
+}
+
+.shine-effect::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(to right,
+            transparent 0%,
+            rgba(255, 255, 255, 0.1) 50%,
+            transparent 100%);
+    transform: rotate(45deg) translateX(-100%);
+    transition: transform 0.6s ease;
+}
+
+.shine-effect:hover::after {
+    transform: rotate(45deg) translateX(100%);
+}
+
+/* 3D Tilt Card */
+.tilt-card {
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+
+.tilt-card:hover {
+    transform: rotateX(2deg) rotateY(-2deg);
+}
+
+/* Pulse Glow */
+.pulse-glow {
+    animation: pulse-glow-anim 2s ease-in-out infinite;
+}
+
+@keyframes pulse-glow-anim {
+
+    0%,
+    100% {
+        box-shadow: 0 0 5px rgba(0, 240, 214, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 0 20px rgba(0, 240, 214, 0.6), 0 0 40px rgba(0, 240, 214, 0.3);
+    }
+}
+
+/* Gradient Border Animation */
+.gradient-border {
+    position: relative;
+    background: linear-gradient(var(--bg-secondary), var(--bg-secondary)) padding-box,
+        linear-gradient(135deg, var(--neon), var(--neon-2)) border-box;
+    border: 2px solid transparent;
+}
+
+.gradient-border-animated {
+    position: relative;
+}
+
+.gradient-border-animated::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: conic-gradient(from var(--angle, 0deg), var(--neon), var(--neon-2), var(--neon));
+    border-radius: inherit;
+    z-index: -1;
+    animation: rotate-gradient 3s linear infinite;
+}
+
+@keyframes rotate-gradient {
+    to {
+        --angle: 360deg;
+    }
+}
+
+@property --angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+/* Enhanced Image Hover */
+.img-zoom {
+    overflow: hidden;
+}
+
+.img-zoom img {
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.img-zoom:hover img {
+    transform: scale(1.1);
+}
+
+/* Animated Underline */
+.animated-underline {
+    position: relative;
+}
+
+.animated-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--neon), var(--neon-2));
+    transition: width 0.3s ease;
+}
+
+.animated-underline:hover::after {
+    width: 100%;
+}
+
+/* Stagger animation delay utilities */
+.stagger-1 {
+    animation-delay: 0.1s;
+}
+
+.stagger-2 {
+    animation-delay: 0.2s;
+}
+
+.stagger-3 {
+    animation-delay: 0.3s;
+}
+
+.stagger-4 {
+    animation-delay: 0.4s;
+}
+
+.stagger-5 {
+    animation-delay: 0.5s;
+}
+
+/* Enhanced focus states */
+.focus-glow:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 240, 214, 0.2), 0 0 20px rgba(0, 240, 214, 0.15);
+    border-color: var(--neon) !important;
+}
+
+/* Icon hover effects */
+.icon-hover {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.icon-hover:hover {
+    transform: scale(1.15) rotate(5deg);
+    filter: drop-shadow(0 0 8px rgba(0, 240, 214, 0.5));
+}
+
+/* Badge pulse */
+.badge-pulse {
+    animation: badge-pulse-anim 2s ease-in-out infinite;
+}
+
+@keyframes badge-pulse-anim {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* Gradient wave divider */
+.wave-divider {
+    background: linear-gradient(90deg,
+            transparent 0%,
+            rgba(0, 240, 214, 0.3) 25%,
+            rgba(122, 44, 255, 0.3) 75%,
+            transparent 100%);
+    background-size: 200% 100%;
+    animation: wave-move 3s ease-in-out infinite;
+}
+
+@keyframes wave-move {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}

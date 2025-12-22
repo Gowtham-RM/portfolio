@@ -6,7 +6,6 @@ import Projects from './components/Projects'
 import Education from './components/Education'
 import Achievements from './components/Achievements'
 import Contact from './components/Contact'
-import Footer from './components/Footer'
 
 // Floating particles component
 function FloatingParticles() {
@@ -58,7 +57,6 @@ export default function App() {
           <div className="section-divider" />
           <Contact />
         </main>
-        <Footer />
       </div>
     </div>
   )
