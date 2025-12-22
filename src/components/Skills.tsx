@@ -71,8 +71,8 @@ export default function Skills() {
         <button
           onClick={() => setActiveCategory(null)}
           className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${activeCategory === null
-              ? 'bg-gradient-to-r from-[#7a2cff] to-[#00f0d6] text-black'
-              : 'bg-slate-800/50 text-slate-400 hover:text-white border border-slate-700/50 hover:border-slate-600'
+            ? 'bg-gradient-to-r from-[#7a2cff] to-[#00f0d6] text-black'
+            : 'bg-slate-800/50 text-slate-400 hover:text-white border border-slate-700/50 hover:border-slate-600'
             }`}
         >
           All Skills
@@ -85,8 +85,8 @@ export default function Skills() {
               key={category.name}
               onClick={() => setActiveCategory(isActive ? null : category.name)}
               className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 flex items-center gap-2 ${isActive
-                  ? 'text-black'
-                  : 'bg-slate-800/50 text-slate-400 hover:text-white border border-slate-700/50 hover:border-slate-600'
+                ? 'text-black'
+                : 'bg-slate-800/50 text-slate-400 hover:text-white border border-slate-700/50 hover:border-slate-600'
                 }`}
               style={isActive ? { background: `linear-gradient(to right, ${colors.from}, ${colors.to})` } : {}}
             >

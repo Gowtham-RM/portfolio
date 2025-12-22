@@ -95,4 +95,3 @@ export const skillCategories: SkillCategory[] = [
 
 // Keep flat array for backward compatibility
 export const skills = skillCategories.flatMap(cat => cat.skills)
-
