@@ -74,7 +74,7 @@ export default function Hero() {
                 <div className="absolute -inset-1 bg-gradient-to-r from-[#7a2cff] via-[#00f0d6] to-[#7a2cff] rounded-full opacity-75 blur-sm group-hover:opacity-100 transition-opacity animate-spin" style={{ animationDuration: '8s' }} />
                 <div className="w-52 h-52 rounded-full bg-gradient-to-br from-[#0b1a26] to-[#071218] border-2 border-[#0f2e33] flex items-center justify-center overflow-hidden relative group-hover:border-[#00f0d6]/40 transition-colors">
                   {site.avatar ? (
-                    <img src={site.avatar} alt={site.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                    <img src={site.avatar} alt={site.name} className="w-full h-full object-cover" />
                   ) : (
                     <span className="text-6xl font-bold gradient-text">{site.name.charAt(0)}</span>
                   )}

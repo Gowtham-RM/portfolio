@@ -96,11 +96,7 @@ export default function Navbar() {
                   ? 'border-[#00f0d6]'
                   : 'border-[#0b7285] group-hover:border-[#00f0d6]'
                 } bg-gradient-to-br from-[#7a2cff] to-[#00f0d6]`}>
-                {site.avatar ? (
-                  <img src={site.avatar} alt={`${site.name} avatar`} className="w-full h-full object-cover" />
-                ) : (
-                  <span className="font-bold text-white">{initial}</span>
-                )}
+                <span className="font-bold text-white">{initial}</span>
               </div>
             </div>
             <div className="hidden sm:block">

@@ -1,20 +1,43 @@
-import { type FormEvent, useState } from 'react'
+import { type FormEvent, useState, useRef } from 'react'
 import { motion } from 'framer-motion'
+import emailjs from '@emailjs/browser'
 import { site } from '../data'
 
+// ⚠️ IMPORTANT: Replace these with your EmailJS credentials
+// Get these from https://www.emailjs.com/
+const EMAILJS_SERVICE_ID = 'service_ljdffsu'      // Gmail service
+const EMAILJS_TEMPLATE_ID = 'template_50vthhd'    // Contact form template
+const EMAILJS_PUBLIC_KEY = 'jPaRCQmTu0y73fEpH'   // EmailJS public key
+
 export default function Contact() {
+  const formRef = useRef<HTMLFormElement>(null)
   const [form, setForm] = useState({ name: '', email: '', message: '' })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
+  const [error, setError] = useState(false)
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
     setIsSubmitting(true)
-    await new Promise(r => setTimeout(r, 1000))
-    setIsSubmitting(false)
-    setSubmitted(true)
-    setForm({ name: '', email: '', message: '' })
-    setTimeout(() => setSubmitted(false), 3000)
+    setError(false)
+
+    try {
+      await emailjs.sendForm(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        formRef.current!,
+        EMAILJS_PUBLIC_KEY
+      )
+      setSubmitted(true)
+      setForm({ name: '', email: '', message: '' })
+      setTimeout(() => setSubmitted(false), 3000)
+    } catch (err) {
+      console.error('EmailJS Error:', err)
+      setError(true)
+      setTimeout(() => setError(false), 3000)
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -60,7 +83,9 @@ export default function Contact() {
           </div>
         </motion.div>
 
-        <motion.form onSubmit={handleSubmit} className="card p-8 rounded-2xl border border-slate-700/50 shine-effect flex flex-col relative" initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
+        <motion.form ref={formRef} onSubmit={handleSubmit} className="card p-8 rounded-2xl border border-slate-700/50 shine-effect flex flex-col relative" initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
+          {/* Hidden field for time */}
+          <input type="hidden" name="time" value={new Date().toLocaleString()} />
           <h3 className="text-xl font-bold text-slate-100 mb-6">Send a Message</h3>
           <div className="space-y-5">
             <div className="grid md:grid-cols-2 gap-5">
@@ -68,6 +93,7 @@ export default function Contact() {
                 <label className="block text-sm text-slate-400 mb-2 group-focus-within:text-[#00f0d6] transition-colors">Your Name</label>
                 <input
                   required
+                  name="name"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   placeholder="John Doe"
@@ -79,6 +105,7 @@ export default function Contact() {
                 <input
                   required
                   type="email"
+                  name="email"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   placeholder="john@example.com"
@@ -90,6 +117,7 @@ export default function Contact() {
               <label className="block text-sm text-slate-400 mb-2 group-focus-within:text-[#00f0d6] transition-colors">Message</label>
               <textarea
                 required
+                name="message"
                 value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
                 placeholder="Your message..."
@@ -107,6 +135,8 @@ export default function Contact() {
                   <span className="w-5 h-5 border-2 border-black/30 border-t-black rounded-full animate-spin" />
                   Sending...
                 </>
+              ) : error ? (
+                <>❌ Failed to send. Try again!</>
               ) : submitted ? (
                 <>✓ Sent Successfully!</>
               ) : (
