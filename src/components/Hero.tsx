@@ -46,7 +46,7 @@ export default function Hero() {
             </a>
           </motion.div>
 
-          <motion.div variants={itemVariants} className="mt-6 flex items-center gap-4">
+          <motion.div variants={itemVariants} className="mt-6 mb-8 lg:mb-0 flex items-center gap-4">
             <span className="text-sm text-slate-500">Find me on</span>
             <div className="flex gap-3">
               <a href={site.socials.github} target="_blank" rel="noopener noreferrer" className="w-11 h-11 rounded-xl bg-slate-800/50 border border-slate-700/50 flex items-center justify-center text-slate-400 hover:text-[#00f0d6] hover:border-[#00f0d6]/50 hover:shadow-neon-md transition-all hover:scale-105">

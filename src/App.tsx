@@ -83,7 +83,7 @@ export default function App() {
       <ScrollToTop />
 
       {/* Main content */}
-      <div className="relative z-10 px-6 md:px-16 lg:px-24 pt-20">
+      <div className="relative z-10 px-4 sm:px-6 md:px-16 lg:px-24 pt-20 overflow-x-hidden">
         <Navbar />
         <main className="space-y-24 py-12">
           <Hero />

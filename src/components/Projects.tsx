@@ -4,20 +4,20 @@ import { projects, type Project } from '../data'
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-10 relative">
-      {/* Background decorative elements */}
-      <div className="absolute top-1/4 -left-32 w-64 h-64 bg-gradient-to-br from-[#7a2cff]/10 to-transparent rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 -right-32 w-48 h-48 bg-gradient-to-br from-[#00f0d6]/10 to-transparent rounded-full blur-3xl pointer-events-none" />
+    <section id="projects" className="py-10 relative overflow-hidden px-0">
+      {/* Background decorative elements - hidden on mobile to prevent overflow */}
+      <div className="absolute top-1/4 -left-32 w-64 h-64 bg-gradient-to-br from-[#7a2cff]/10 to-transparent rounded-full blur-3xl pointer-events-none hidden md:block" />
+      <div className="absolute bottom-1/4 -right-32 w-48 h-48 bg-gradient-to-br from-[#00f0d6]/10 to-transparent rounded-full blur-3xl pointer-events-none hidden md:block" />
 
-      <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16 relative z-10">
+      <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16 relative z-10 px-2">
         <span className="inline-block px-4 py-1.5 rounded-full text-sm font-medium bg-gradient-to-r from-[#7a2cff]/20 to-[#00f0d6]/20 border border-[#00f0d6]/30 text-[#00f0d6] mb-4">
           💼 My Work
         </span>
         <h2 className="text-3xl md:text-4xl font-bold mb-4">Featured <span className="gradient-text">Projects</span></h2>
-        <p className="text-slate-400 max-w-2xl mx-auto">A showcase of my recent work and passion projects</p>
+        <p className="text-slate-400 max-w-2xl mx-auto px-4">A showcase of my recent work and passion projects</p>
       </motion.div>
 
-      <div className="grid lg:grid-cols-2 gap-8 relative z-10 items-stretch">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 md:gap-8 relative z-10 items-stretch w-full max-w-full">
         {projects.map((project, idx) => (
           <ProjectCard key={project.id} project={project} index={idx} />
         ))}
@@ -42,17 +42,17 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay: index * 0.15 }}
-      className="group h-full"
+      className="group h-full w-full max-w-full"
     >
-      <div className="card rounded-2xl overflow-hidden border border-slate-700/50 hover:border-[#00f0d6]/40 transition-all duration-500 hover:shadow-[0_0_40px_rgba(0,240,214,0.15)] h-full flex flex-col">
+      <div className="card relative rounded-2xl overflow-hidden border border-slate-700/50 hover:border-[#00f0d6]/40 transition-all duration-500 hover:shadow-[0_0_40px_rgba(0,240,214,0.15)] h-full flex flex-col">
         {/* Project number badge */}
-        <div className="absolute top-6 left-6 z-20 w-10 h-10 rounded-full bg-gradient-to-r from-[#7a2cff] to-[#00f0d6] flex items-center justify-center font-bold text-black text-sm shadow-lg">
+        <div className="absolute top-4 left-4 md:top-6 md:left-6 z-20 w-8 h-8 md:w-10 md:h-10 rounded-full bg-gradient-to-r from-[#7a2cff] to-[#00f0d6] flex items-center justify-center font-bold text-black text-xs md:text-sm shadow-lg">
           {(index + 1).toString().padStart(2, '0')}
         </div>
 
         {/* Status badge */}
-        <div className="absolute top-6 right-6 z-20 px-3 py-1 rounded-full bg-green-500/20 border border-green-500/30 text-green-400 text-xs font-medium flex items-center gap-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
+        <div className="absolute top-4 right-4 md:top-6 md:right-6 z-20 px-2 py-0.5 md:px-3 md:py-1 rounded-full bg-green-500/20 border border-green-500/30 text-green-400 text-[10px] md:text-xs font-medium flex items-center gap-1 md:gap-1.5">
+          <span className="w-1 h-1 md:w-1.5 md:h-1.5 rounded-full bg-green-400 animate-pulse" />
           Live
         </div>
 
